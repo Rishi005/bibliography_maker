@@ -43,13 +43,11 @@ def render_form(entry_type, action, values, reference=None, errors=None, status=
 def index():
     search_query = request.args.get("search", "").strip() or None
     type_filter = request.args.get("entry_type", "").strip() or None
-    return render_template(
-        "index.html",
+    return render_template("index.html",
         references=get_references(search=search_query, entry_type=type_filter),
         search=search_query or "".capitalize
         selected_type=type_filter or "",
-        entry_types=ENTRY_TYPES
-        )
+        entry_types=ENTRY_TYPES)
 
 
 @app.route("/add_reference")

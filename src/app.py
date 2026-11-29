@@ -45,7 +45,7 @@ def index():
     type_filter = request.args.get("entry_type", "").strip() or None
     return render_template("index.html",
         references=get_references(search=search_query, entry_type=type_filter),
-        search=search_query or "".capitalize
+        search=search_query or "".capitalize,
         selected_type=type_filter or "",
         entry_types=ENTRY_TYPES)
 

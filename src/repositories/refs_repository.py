@@ -7,9 +7,15 @@ ALL_COLUMNS = ("id, citekey, entry_type, author, title, year, "
                "publisher, journal, volume, pages, booktitle, editor")
 
 
-def get_references():
-    sql = f"SELECT {ALL_COLUMNS} FROM refs"
+def get_references(search=None, entry_type=None):
+    sql = f"SELECT {ALL_COLUMNS} FROM refs WHERE 1=1"
     params = {}
+    if search:
+        sql += " AND (author LIKE :search OR title LIKE :search OR citekey LIKE :search)"
+        params["search"] = f"%{search}"
+    if entry_type:
+        sql += " AND entry_type = :entry_type"
+        params["entry_type"] = entry_type
     sql += " ORDER BY id"
     rows = db.session.execute(text(sql), params).fetchall()
     return [Reference(**row._mapping) for row in rows]

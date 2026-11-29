@@ -14,7 +14,7 @@
     <select name="entry_type">
       <option value="">All types</option>
       {% for key, spec in entry_types.items() %}
-        <option value="{{ key }}" {% if key = selected_type %}selected{% endif %}>
+        <option value="{{ key }}" {% if key == selected_type %}selected{% endif %}>
           {{ spec.label }}
         </option>
       {% endfor %}

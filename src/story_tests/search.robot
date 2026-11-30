@@ -7,10 +7,11 @@ Test Setup       Reset References
 *** Test Cases ***
 Search finds references by author
     Add Reference  SearchTest01  Book Title  Donald Knuth  1984  AW
+    Add Reference  SearchTest02  Book Title  Author Two  2001  Pub
     Go To  ${HOME_URL}
-    Fill Text  [name="search"]  Knuth
+    Fill Text  [name="Search"]  Knuth
     Click  button >> text=Search
-    Get Url  *=  search=Knuth
+    Get Url  *=  Search=Knuth
     Get Text  body  *=  SearchTest01
 
 Filter limits results to a specific entry type
@@ -23,3 +24,16 @@ Filter limits results to a specific entry type
     Get Text  body  *=  FilterTestBook
     ${body}=  Get Text  body
     Should Not Contain  ${body}  FilterTestArticle
+
+*** Keywords ***
+Add Article
+    [Arguments]  ${citekey}  ${title}  ${author}  ${year}  ${journal}  ${volume}  ${pages}
+    Go To  ${HOME_URL}/add_reference?entry_type=article
+    Fill Text  [name="citekey"]  ${citekey}
+    Fill Text  [name="author"]  ${author}
+    Fill Text  [name="title"]  ${title}
+    Fill Text  [name="year"]  ${year}
+    Fill Text  [name="journal"]  ${journal}
+    Fill Text  [name="volume"]  ${volume}
+    Fill Text  [name="pages"]  ${pages}
+    Click  button >> text=Save

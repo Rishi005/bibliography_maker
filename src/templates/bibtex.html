@@ -5,13 +5,25 @@
 <h2>References in BibTeX format</h2>
 
 <div><a href="/">Back to references</a></div>
-
 {% if entries %}
-<pre>{% for entry in entries %}{{ entry }}
+{% for entry in entries %}
+<section>
+  <pre>{{ entry.text }}</pre>
+  <button type="button" class="copy-bibtex">Copy this reference</button>
+</section>
+{% endfor %}
 
-{% endfor %}</pre>
+<script>
+  document.querySelectorAll(".copy-bibtex").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const text = button.previousElementSibling.textContent;
+      await navigator.clipboard.writeText(text);
+      button.textContent = "Copied";
+    });
+  });
+</script>
+
 {% else %}
 <p>No references found.</p>
 {% endif %}
-
 {% endblock %}

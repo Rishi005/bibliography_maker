@@ -102,7 +102,8 @@ def remove_reference(refs_id):
 
 @app.route("/bibtex")
 def bibtex():
-    entries = [to_bibtex(reference) for reference in get_references()]
+    entries = [{"id": reference.id, "text": to_bibtex(reference)}
+        for reference in get_references()]
     return render_template("bibtex.html", entries=entries)
 
 

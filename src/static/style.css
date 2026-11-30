@@ -218,8 +218,7 @@ button:hover, .button:hover { background: #eaeef2; }
 pre {
   margin: 0;
   padding: 16px;
-  max-height: 70vh;
-  overflow: auto;
+  overflow-x: auto;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--bg-subtle);

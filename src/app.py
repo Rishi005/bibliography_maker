@@ -1,15 +1,18 @@
-from flask import jsonify, redirect, render_template, request, abort
+from flask import abort, jsonify, redirect, render_template, request
 
 from bibtex import to_bibtex
 from config import app, test_env
 from db_helper import reset_db
-from entry_types import ENTRY_TYPES, fields_for, detail_fields
+from entry_types import ENTRY_TYPES, detail_fields, fields_for
+from repositories.refs_repository import (
+    REFERENCE_SORTS,
+    delete_reference,
+    get_reference,
+    get_references,
+)
 from repositories.refs_repository import (
     create_reference as save_reference,
-    get_references,
-    get_reference,
     update_reference as save_update,
-    delete_reference
 )
 
 app.jinja_env.globals["detail_fields"] = detail_fields
@@ -43,11 +46,21 @@ def render_form(entry_type, action, values, reference=None, errors=None, status=
 def index():
     search_query = request.args.get("search", "").strip() or None
     type_filter = request.args.get("entry_type", "").strip() or None
+    sort_by = request.args.get("sort_by", "added_asc")
+    if sort_by not in REFERENCE_SORTS:
+        abort(400)
+
     return render_template("index.html",
-        references=get_references(search=search_query, entry_type=type_filter),
+        references=get_references(
+            search=search_query, entry_type=type_filter, sort_by=sort_by
+        ),
         search=search_query or "".capitalize(),
         selected_type=type_filter or "",
-        entry_types=ENTRY_TYPES)
+        entry_types=ENTRY_TYPES,
+        sort_by=sort_by,
+        sort_options=[
+            (value, label) for value, (label, _) in REFERENCE_SORTS.items()
+        ])
 
 
 @app.route("/add_reference")

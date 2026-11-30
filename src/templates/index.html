@@ -20,7 +20,16 @@
     {% endfor %}
   </select>
 
+  <select name="sort_by" aria-label="Sort references">
+    {% for value, label in sort_options %}
+      <option value="{{ value }}" {% if value == sort_by %}selected{% endif %}>
+        {{ label }}
+      </option>
+    {% endfor %}
+  </select>
+
   <button type="submit">Search</button>
+  <button type="submit">Sort</button>
 
   {% if search or selected_type %}
     <a href="/">Clear</a>

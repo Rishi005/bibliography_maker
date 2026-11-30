@@ -2,50 +2,65 @@
 {% block title %}Bibliography maker{% endblock %}
 {% block body %}
 
-<h2>Bibliography maker</h2>
+<div class="page-actions">
+  <a href="/add_reference" class="button primary">Add a new reference</a>
+  <a href="/bibtex">Show references in BibTeX format</a>
+</div>
 
-<div><a href="/add_reference">Add a new reference</a></div>
-<div><a href="/bibtex">Show references in BibTeX format</a></div>
-<!-- Search form -->
- <form action="/" method="get" style="margin-bottom: 20px;">
-    <input name="Search" value="{{ search }}" placeholder="Search title, author or citekey..."
-    size="30">
+<form action="/" method="get" class="search">
+  <input name="search" value="{{ search }}" placeholder="Search title, author or citekey..."
+         aria-label="Search">
 
-    <select name="entry_type">
-      <option value="">All types</option>
-      {% for key, spec in entry_types.items() %}
-        <option value="{{ key }}" {% if key == selected_type %}selected{% endif %}>
-          {{ spec.label }}
-        </option>
-      {% endfor %}
-    </select>
+  <select name="entry_type" aria-label="Type">
+    <option value="">All types</option>
+    {% for key, spec in entry_types.items() %}
+      <option value="{{ key }}" {% if key == selected_type %}selected{% endif %}>
+        {{ spec.label }}
+      </option>
+    {% endfor %}
+  </select>
 
-    <button type="submit">Search</button>
+  <button type="submit">Search</button>
 
-    {% if search or selected_type %}
-      <a href="/" style="margin-left: 10px;">Clear</a>
-    {% endif %}
- </form>
-<!-- Display the references -->
-<h3>References</h3>
+  {% if search or selected_type %}
+    <a href="/">Clear</a>
+  {% endif %}
+</form>
+
+<div class="list-header">
+  <h2>References</h2>
+  {% if references %}
+  <span class="count">{{ references|length }} reference{{ "" if references|length == 1 else "s" }}</span>
+  {% endif %}
+</div>
 
 {% if references %}
-<ul>
+<ul class="references">
   {% for reference in references %}
   <li>
-    <strong>{{ reference.citekey }}</strong>
-    ({{ reference.entry_type }}): {{ reference }}
-    {% for label, value in detail_fields(reference) %}, {{ label }}: {{ value }}{% endfor %}
-    <a href="/edit_reference/{{ reference.id }}">Edit</a>
-    <a href="/delete_reference/{{ reference.id }}">Delete</a>
+    <div class="ref-head">
+      <strong class="citekey">{{ reference.citekey }}</strong>
+      <span class="tag">({{ reference.entry_type }})</span>
+      <span class="actions">
+        <a href="/edit_reference/{{ reference.id }}">Edit</a>
+        <a href="/delete_reference/{{ reference.id }}" class="delete-link">Delete</a>
+      </span>
+    </div>
+    <div class="ref-title">{{ reference.title }}</div>
+    <div class="ref-meta">
+      {{ reference.author }} · {{ reference.year }}
+      {%- for label, value in detail_fields(reference) %} · {{ label }}: {{ value }}{% endfor %}
+    </div>
   </li>
   {% endfor %}
 </ul>
 {% else %}
+  <div class="empty">
   {% if search or selected_type %}
-    <p>No references found mathcing your search.</p>
+    <p>No references found matching your search.</p>
   {% else %}
     <p>No references added yet.</p>
   {% endif %}
+  </div>
 {% endif %}
 {% endblock %}

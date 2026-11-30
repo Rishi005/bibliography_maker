@@ -9,10 +9,12 @@ Search finds references by author
     Add Reference  SearchTest01  Book Title  Donald Knuth  1984  AW
     Add Reference  SearchTest02  Book Title  Author Two  2001  Pub
     Go To  ${HOME_URL}
-    Fill Text  [name="Search"]  Knuth
+    Fill Text  [name="search"]  Knuth
     Click  button >> text=Search
-    Get Url  *=  Search=Knuth
+    Get Url  *=  search=Knuth
     Get Text  body  *=  SearchTest01
+    ${body}=  Get Text  body
+    Should Not Contain  ${body}  SearchTest02
 
 Filter limits results to a specific entry type
     Add Reference  FilterTestBook  Book Title  Author One  2001  Pub

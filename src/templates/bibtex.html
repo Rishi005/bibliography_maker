@@ -9,13 +9,15 @@
 {% if entries %}
 {% for entry in entries %}
 <section>
-  <pre>{{ entry.text }}</pre>
+  <pre class="bibtex-entry">{{ entry.text }}</pre>
   <button type="button" class="copy-bibtex">Copy this reference</button>
 </section>
-<form action="{{ url_for('download_bibtex') }}" method="get">
-  <button type="submit">Download BibTeX file</button>
-</form>
 {% endfor %}
+
+<button type="button" id="copy-all-bibtex">Copy all references</button>
+<form action="{{ url_for('download_bibtex') }}" method="get">
+  <button type="submit">Download all references</button>
+</form>
 
 <script>
   document.querySelectorAll(".copy-bibtex").forEach((button) => {
@@ -25,6 +27,17 @@
       button.textContent = "Copied";
     });
   });
+
+  document.querySelector("#copy-all-bibtex").addEventListener(
+    "click",
+    async (event) => {
+      const button = event.currentTarget;
+      const entries = [...document.querySelectorAll(".bibtex-entry")];
+      const text = entries.map((entry) => entry.textContent).join("\n\n");
+      await navigator.clipboard.writeText(text);
+      button.textContent = "Copied";
+    }
+  );
 </script>
 
 {% else %}

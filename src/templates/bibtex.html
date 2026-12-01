@@ -7,11 +7,27 @@
 <p><a href="/">Back to references</a></p>
 
 {% if entries %}
-<pre>{% for entry in entries %}{{ entry }}
+{% for entry in entries %}
+<section>
+  <pre>{{ entry.text }}</pre>
+  <button type="button" class="copy-bibtex">Copy this reference</button>
+</section>
+<form action="{{ url_for('download_bibtex') }}" method="get">
+  <button type="submit">Download BibTeX file</button>
+</form>
+{% endfor %}
 
-{% endfor %}</pre>
+<script>
+  document.querySelectorAll(".copy-bibtex").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const text = button.previousElementSibling.textContent;
+      await navigator.clipboard.writeText(text);
+      button.textContent = "Copied";
+    });
+  });
+</script>
+
 {% else %}
 <p>No references found.</p>
 {% endif %}
-
 {% endblock %}

@@ -13,3 +13,13 @@ doing things last second and rushing things.
 
 Practical applications:
 Discuss clearly task split before sprint, Create dev branch to ensure no critical failures, comunicate more openly
+
+Sprint 2:
+Went well:
+We were more organised and accomplished the wanted functions. Communication was better than week one 
+
+Improve upon:
+communication about availability. Get better at doing regularly instead of last two days.
+
+Practical applications:
+Clearly state initial work availability to make communication easier, Work on communication some more.

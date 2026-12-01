@@ -1,18 +1,20 @@
-<!DOCTYPE html>
-<html>
+{% extends "layout.html" %}
+{% block title %}Delete reference{% endblock %}
+{% block body %}
 
-<head>
-  <title>Deletion</title>
-</head>
+<h1>Delete reference</h1>
 
-<body>
-    <h1>Deletion</h1>
-    <p>{{ reference.citekey }}</p>
-    <p>Are you sure you want to delete this reference?</p>
-  <form action="/delete_reference/{{ reference.id }}" method="post">
-    <input type="submit" name="remove" value="Delete">
-    <input type="submit" name="back" value="Go back">
-  </form>
-</body>
+<div class="confirm-box">
+  <strong class="citekey">{{ reference.citekey }}</strong>
+  <p>{{ reference.title }}</p>
+  <p class="muted">{{ reference.author }} · {{ reference.year }}</p>
+</div>
 
-</html>
+<p>Are you sure you want to delete this reference? This cannot be undone.</p>
+
+<form action="/delete_reference/{{ reference.id }}" method="post" class="form-actions">
+  <input type="submit" name="remove" value="Delete" class="button danger">
+  <input type="submit" name="back" value="Go back" class="button">
+</form>
+
+{% endblock %}

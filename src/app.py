@@ -1,4 +1,4 @@
-from flask import abort, jsonify, redirect, render_template, request
+from flask import abort, jsonify, redirect, render_template, request, Response
 
 from bibtex import to_bibtex
 from config import app, test_env
@@ -105,6 +105,17 @@ def bibtex():
     entries = [{"id": reference.id, "text": to_bibtex(reference)}
         for reference in get_references()]
     return render_template("bibtex.html", entries=entries)
+
+@app.route("/bibtex/download")
+def download_bibtex():
+    content = "\n\n".join(
+        to_bibtex(reference) for reference in get_references()
+    )
+    return Response(
+        content,
+        mimetype="application/x-bibtex",
+        headers={"Content-Disposition": 'attachment; filename="references.bib"'},
+    )
 
 
 if test_env:

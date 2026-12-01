@@ -11,6 +11,9 @@
   <pre>{{ entry.text }}</pre>
   <button type="button" class="copy-bibtex">Copy this reference</button>
 </section>
+<form action="{{ url_for('download_bibtex') }}" method="get">
+  <button type="submit">Download BibTeX file</button>
+</form>
 {% endfor %}
 
 <script>

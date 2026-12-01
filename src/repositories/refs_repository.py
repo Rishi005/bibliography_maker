@@ -21,7 +21,10 @@ def get_references(search=None, entry_type=None, sort_by="added_asc"):
     sql = f"SELECT {ALL_COLUMNS} FROM refs WHERE 1=1"
     params = {}
     if search:
-        sql += " AND (author LIKE :search OR title LIKE :search OR citekey LIKE :search)"
+        sql += (
+    " AND (author LIKE :search OR title LIKE :search "
+    "OR citekey LIKE :search)"
+    )
         params["search"] = f"%{search}"
     if entry_type:
         sql += " AND entry_type = :entry_type"

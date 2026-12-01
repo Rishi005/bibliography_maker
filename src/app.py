@@ -1,4 +1,4 @@
-from flask import abort, jsonify, redirect, render_template, request, Response
+from flask import Response, abort, jsonify, redirect, render_template, request
 
 from bibtex import to_bibtex
 from config import app, test_env
@@ -12,6 +12,8 @@ from repositories.refs_repository import (
 )
 from repositories.refs_repository import (
     create_reference as save_reference,
+)
+from repositories.refs_repository import (
     update_reference as save_update,
 )
 

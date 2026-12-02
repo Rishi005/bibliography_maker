@@ -1,4 +1,6 @@
-## Ohtu miniproject!
+# Ohtu miniproject!
+
+[![codecov](https://codecov.io/gh/Rishi005/bibliography_maker/graph/badge.svg)](https://codecov.io/gh/Rishi005/bibliography_maker)
 
 [Our code of conduct](https://github.com/Rishi005/Bibliography_maker/blob/main/pelisaannot.md)
 

@@ -19,7 +19,7 @@ Went well:
 We were more organised and accomplished the wanted functions. Communication was better than week one 
 
 Improve upon:
-communication about availability. Get better at doing regularly instead of last two days.
+communication about availability. Get better at doing regularly instead of last two days. Be more transparent about our commits and pushes
 
 Practical applications:
 Clearly state initial work availability to make communication easier, Work on communication some more.

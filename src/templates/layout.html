@@ -7,8 +7,16 @@
       content="width=device-width, initial-scale=1, shrink-to-fit=no"
     />
     <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
   </head>
   <body>
-    {% block body %}{% endblock %}
+    <header class="site-header">
+      <div class="container">
+        <a href="/" class="brand">Bibliography maker</a>
+      </div>
+    </header>
+    <main class="container">
+      {% block body %}{% endblock %}
+    </main>
   </body>
 </html>

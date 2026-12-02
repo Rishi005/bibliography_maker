@@ -2,18 +2,22 @@
 {% block title %}Add a reference{% endblock %}
 {% block body %}
 
-<h2>Add a reference</h2>
+<h1>Add a reference</h1>
 
 <form action="/add_reference" method="get">
-  <label>Type of reference
-    <select name="entry_type">
-      {% for key, spec in entry_types.items() %}
-      <option value="{{ key }}">{{ spec.label }}</option>
-      {% endfor %}
-    </select>
-  </label>
-  <button type="submit">Continue</button>
-  <a href="/" id="cancel">Cancel</a>
+  <fieldset class="type-options">
+    <legend class="muted" style="margin-bottom: 8px;">Type of reference</legend>
+    {% for key, spec in entry_types.items() %}
+    <label class="type-option">
+      <input type="radio" name="entry_type" value="{{ key }}" {% if loop.first %}checked{% endif %}>
+      {{ spec.label }}
+    </label>
+    {% endfor %}
+  </fieldset>
+  <div class="form-actions">
+    <button type="submit" class="primary">Continue</button>
+    <a href="/" id="cancel">Cancel</a>
+  </div>
 </form>
 
 {% endblock %}

@@ -2,16 +2,45 @@
 {% block title %}References in BibTeX format{% endblock %}
 {% block body %}
 
-<h2>References in BibTeX format</h2>
+<h1>References in BibTeX format</h1>
 
-<div><a href="/">Back to references</a></div>
+<p><a href="/">Back to references</a></p>
 
 {% if entries %}
-<pre>{% for entry in entries %}{{ entry }}
+{% for entry in entries %}
+<section>
+  <pre class="bibtex-entry">{{ entry.text }}</pre>
+  <button type="button" class="copy-bibtex">Copy this reference</button>
+</section>
+{% endfor %}
 
-{% endfor %}</pre>
+<button type="button" id="copy-all-bibtex">Copy all references</button>
+<form action="{{ url_for('download_bibtex') }}" method="get">
+  <button type="submit">Download all references</button>
+</form>
+
+<script>
+  document.querySelectorAll(".copy-bibtex").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const text = button.previousElementSibling.textContent;
+      await navigator.clipboard.writeText(text);
+      button.textContent = "Copied";
+    });
+  });
+
+  document.querySelector("#copy-all-bibtex").addEventListener(
+    "click",
+    async (event) => {
+      const button = event.currentTarget;
+      const entries = [...document.querySelectorAll(".bibtex-entry")];
+      const text = entries.map((entry) => entry.textContent).join("\n\n");
+      await navigator.clipboard.writeText(text);
+      button.textContent = "Copied";
+    }
+  );
+</script>
+
 {% else %}
 <p>No references found.</p>
 {% endif %}
-
 {% endblock %}

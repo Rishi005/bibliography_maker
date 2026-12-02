@@ -14,7 +14,7 @@ Submitting a reference saves and displays it
     Fill Text   [name="publisher"]  Test Publisher
     Click  button >> text=Save
     Get Text  body  *=  RobotTest01
-    
+
 
 Empty inputs are denied
     Go To  ${HOME_URL}/add_reference?entry_type=book
@@ -24,7 +24,7 @@ Empty inputs are denied
 
 Empty reference list is shown when there are no references
     Go To  ${HOME_URL}
-    Get Text  body  *=  No references found.
+    Get Text  body  *=  No references added yet.
 
 Added references are listed on the front page
     Add Reference  RobotView01  First Book  First Author  2001  First Publisher
@@ -48,7 +48,7 @@ Cancel on the type selection page returns to the front page
     Go To  ${HOME_URL}/add_reference
     Click  a >> text=Cancel
     Get Url  ==  ${HOME_URL}/
-    Get Text  body  *=  No references found.
+    Get Text  body  *=  No references added yet.
 
 Cancel on the reference form returns to the front page without saving
     Go To  ${HOME_URL}/add_reference?entry_type=book
@@ -59,7 +59,7 @@ Cancel on the reference form returns to the front page without saving
     Fill Text  [name="publisher"]  Cancel Publisher
     Click  a >> text=Cancel
     Get Url  ==  ${HOME_URL}/
-    Get Text  body  *=  No references found.
+    Get Text  body  *=  No references added yet.
 
 References can be shown in BibTeX format
     Add Reference  RobotBib01  Bib Book  Bib Author  2003  Bib Publisher
@@ -68,11 +68,11 @@ References can be shown in BibTeX format
     Get Url  ==  ${HOME_URL}/bibtex
     Get Text  pre  *=  @book{RobotBib01,
     Get Text  pre  *=  publisher = {Bib Publisher},
-    
+
 Deleting a reference removes it from the list
     Add Reference  RobotTest02  Book  Author  2008  Publisher
     Click  li >> a >> text=Delete
     Get Text  body  *=  RobotTest02
     Click  input[name="remove"]
     Get Element Count  li  ==  0
-    Get Text  body  *=  No references found.
+    Get Text  body  *=  No references added yet.

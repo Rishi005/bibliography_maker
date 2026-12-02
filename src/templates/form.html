@@ -2,24 +2,35 @@
 {% block title %}{{ "Edit reference" if reference else "Add a reference" }}{% endblock %}
 {% block body %}
 
-<h2>{{ "Edit reference" if reference else "Add a reference" }}</h2>
+{% set placeholders = {
+  "citekey": "e.g. Knuth1984",
+  "author": "e.g. Knuth, Donald and Lamport, Leslie",
+  "pages": "e.g. 10-25",
+} %}
+
+<h1>{{ "Edit reference" if reference else "Add a reference" }}</h1>
 
 {% if errors %}
 <ul class="errors">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
 {% endif %}
 
-<form action="{{ action }}" method="post">
+<form action="{{ action }}" method="post" class="form-stack">
   <input type="hidden" name="entry_type" value="{{ entry_type }}">
   {% for field in fields %}
-  <label>{{ field.label }}
+  <label>{{ field.label }}{% if field.required %} <span class="required" aria-hidden="true">*</span>{% endif %}
     <input name="{{ field.name }}"
            {% if field.kind == "number" %}type="number"{% endif %}
            value="{{ values.get(field.name) or '' }}"
+           {% if placeholders[field.name] %}placeholder="{{ placeholders[field.name] }}"{% endif %}
+           {% if loop.first %}autofocus{% endif %}
            {% if field.required %}required{% endif %}>
   </label>
   {% endfor %}
-  <button type="submit">Save</button>
-  <a href="/" id="cancel">Cancel</a>
+  <p class="muted"><span class="required">*</span> Required field</p>
+  <div class="form-actions">
+    <button type="submit" class="primary">Save</button>
+    <a href="/" id="cancel">Cancel</a>
+  </div>
 </form>
 
 {% endblock %}

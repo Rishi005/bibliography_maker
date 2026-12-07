@@ -10,7 +10,7 @@
 <form action="{{ url_for('download_bibtex') }}" method="get">
   <input type="hidden" name="selection" value="1">
   <div class="page-actions bibtex-download-actions">
-    <button type="button" id="toggle-selection" aria-pressed="false">Select</button>
+    <button type="button" id="toggle-selection">Select</button>
     <button type="button" id="copy-all-bibtex">Copy all references</button>
     <a class="button" id="download-all-bibtex" href="{{ url_for('download_bibtex') }}">Download all references</a>
     <button type="button" id="copy-selected-bibtex" hidden disabled>Copy selected</button>
@@ -36,6 +36,7 @@
   const downloadAllButton = document.querySelector("#download-all-bibtex");
   const copySelectedButton = document.querySelector("#copy-selected-bibtex");
   const downloadSelectedButton = document.querySelector("#download-selected-bibtex");
+  let selectionMode = false;
   const checkboxes = [...document.querySelectorAll(
     'input[name="reference_ids"]'
   )];
@@ -47,7 +48,7 @@
   }
 
   function setSelectionMode(enabled) {
-    selectionToggle.setAttribute("aria-pressed", String(enabled));
+    selectionMode = enabled;
     selectionToggle.textContent = enabled ? "Cancel" : "Select";
     copyAllButton.textContent = "Copy all references";
     copySelectedButton.textContent = "Copy selected";
@@ -65,7 +66,7 @@
   }
 
   selectionToggle.addEventListener("click", () => {
-    setSelectionMode(selectionToggle.getAttribute("aria-pressed") !== "true");
+    setSelectionMode(!selectionMode);
   });
   checkboxes.forEach((checkbox) => {
     checkbox.addEventListener("change", updateSelectionActions);

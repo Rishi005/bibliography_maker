@@ -3,9 +3,11 @@ from flask import Response, abort, jsonify, redirect, render_template, request
 from bibtex import to_bibtex
 from config import app, test_env
 from db_helper import reset_db
+from doi import DoiError, csl_to_values, fetch_csl, normalize_doi, unique_citekey
 from entry_types import ENTRY_TYPES, detail_fields, fields_for
 from repositories.refs_repository import (
     REFERENCE_SORTS,
+    citekey_exists,
     delete_reference,
     get_reference,
     get_references,
@@ -73,6 +75,19 @@ def add_reference():
     if entry_type not in ENTRY_TYPES:
         abort(404)
     values = {f.name: None for f in fields_for(entry_type)}
+    return render_form(entry_type, "/create_reference", values)
+
+
+@app.route("/import_doi", methods=["POST"])
+def import_doi():
+    doi_input = request.form.get("doi", "")
+    try:
+        entry_type, fetched = csl_to_values(fetch_csl(normalize_doi(doi_input)))
+    except DoiError as e:
+        return render_template("choose_type.html", entry_types=ENTRY_TYPES,
+            doi=doi_input, doi_error=str(e)), 400
+    fetched["citekey"] = unique_citekey(fetched["citekey"], citekey_exists)
+    values = {f.name: fetched.get(f.name) for f in fields_for(entry_type)}
     return render_form(entry_type, "/create_reference", values)
 
 

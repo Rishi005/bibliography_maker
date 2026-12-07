@@ -4,6 +4,21 @@
 
 <h1>Add a reference</h1>
 
+<form action="/import_doi" method="post" class="form-stack" id="doi-form">
+  <label>Import from DOI
+    <input name="doi" id="doi" value="{{ doi or '' }}"
+           placeholder="e.g. 10.1145/359576.359579" required>
+  </label>
+  {% if doi_error %}
+  <ul class="errors"><li>{{ doi_error }}</li></ul>
+  {% endif %}
+  <div class="form-actions">
+    <button type="submit" id="fetch-doi">Fetch</button>
+  </div>
+</form>
+
+<p class="muted">or enter the details manually:</p>
+
 <form action="/add_reference" method="get">
   <fieldset class="type-options">
     <legend class="muted" style="margin-bottom: 8px;">Type of reference</legend>

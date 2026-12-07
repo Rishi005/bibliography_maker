@@ -7,16 +7,25 @@
 <p><a href="/">Back to references</a></p>
 
 {% if entries %}
-{% for entry in entries %}
-<section>
-  <pre class="bibtex-entry">{{ entry.text }}</pre>
-  <button type="button" class="copy-bibtex">Copy this reference</button>
-</section>
-{% endfor %}
-
-<button type="button" id="copy-all-bibtex">Copy all references</button>
 <form action="{{ url_for('download_bibtex') }}" method="get">
-  <button type="submit">Download all references</button>
+  <input type="hidden" name="selection" value="1">
+  <div class="page-actions bibtex-download-actions">
+    <button type="button" id="copy-all-bibtex">Copy all references</button>
+    <button type="submit">Download selected references</button>
+    <a class="button" href="{{ url_for('download_bibtex') }}">Download all references</a>
+  </div>
+  {% for entry in entries %}
+  <section class="bibtex-entry-row">
+    <label class="bibtex-select">
+      <input type="checkbox" name="reference_ids" value="{{ entry.id }}" checked>
+      Include
+    </label>
+    <div class="bibtex-entry-content">
+      <pre class="bibtex-entry">{{ entry.text }}</pre>
+      <button type="button" class="copy-bibtex">Copy this reference</button>
+    </div>
+  </section>
+  {% endfor %}
 </form>
 
 <script>

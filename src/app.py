@@ -1,6 +1,6 @@
 from flask import Response, abort, jsonify, redirect, render_template, request
 
-from bibtex import to_bibtex
+from bibtex import references_for_download, to_bibtex
 from config import app, test_env
 from db_helper import reset_db
 from entry_types import ENTRY_TYPES, detail_fields, fields_for
@@ -131,8 +131,15 @@ def bibtex():
 
 @app.route("/bibtex/download")
 def download_bibtex():
+    selected_ids = (
+        request.args.getlist("reference_ids")
+        if "selection" in request.args
+        else None
+    )
+    references = references_for_download(get_references(), selected_ids)
+
     content = "\n\n".join(
-        to_bibtex(reference) for reference in get_references()
+        to_bibtex(reference) for reference in references
     )
     return Response(
         content,

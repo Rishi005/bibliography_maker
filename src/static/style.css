@@ -228,6 +228,7 @@ button:hover, .button:hover { background: #eaeef2; }
   padding-top: 16px;
   cursor: pointer;
 }
+.bibtex-select[hidden] { display: none; }
 .bibtex-entry-content {
   flex: 1;
   min-width: 0;
@@ -238,6 +239,7 @@ button:hover, .button:hover { background: #eaeef2; }
 .bibtex-download-actions {
   gap: 8px;
 }
+.bibtex-download-actions [hidden] { display: none; }
 .bibtex-download-actions .button {
   color: var(--text);
 }

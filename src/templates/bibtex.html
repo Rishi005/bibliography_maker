@@ -10,14 +10,16 @@
 <form action="{{ url_for('download_bibtex') }}" method="get">
   <input type="hidden" name="selection" value="1">
   <div class="page-actions bibtex-download-actions">
+    <button type="button" id="toggle-selection" aria-pressed="false">Select</button>
     <button type="button" id="copy-all-bibtex">Copy all references</button>
-    <button type="submit">Download selected references</button>
-    <a class="button" href="{{ url_for('download_bibtex') }}">Download all references</a>
+    <a class="button" id="download-all-bibtex" href="{{ url_for('download_bibtex') }}">Download all references</a>
+    <button type="button" id="copy-selected-bibtex" hidden disabled>Copy selected</button>
+    <button type="submit" id="download-selected-bibtex" hidden disabled>Download selected</button>
   </div>
   {% for entry in entries %}
   <section class="bibtex-entry-row">
-    <label class="bibtex-select">
-      <input type="checkbox" name="reference_ids" value="{{ entry.id }}" checked>
+    <label class="bibtex-select" hidden>
+      <input type="checkbox" name="reference_ids" value="{{ entry.id }}">
       Include
     </label>
     <div class="bibtex-entry-content">
@@ -29,24 +31,73 @@
 </form>
 
 <script>
-  document.querySelectorAll(".copy-bibtex").forEach((button) => {
-    button.addEventListener("click", async () => {
-      const text = button.previousElementSibling.textContent;
+  const selectionToggle = document.querySelector("#toggle-selection");
+  const copyAllButton = document.querySelector("#copy-all-bibtex");
+  const downloadAllButton = document.querySelector("#download-all-bibtex");
+  const copySelectedButton = document.querySelector("#copy-selected-bibtex");
+  const downloadSelectedButton = document.querySelector("#download-selected-bibtex");
+  const checkboxes = [...document.querySelectorAll(
+    'input[name="reference_ids"]'
+  )];
+
+  function updateSelectionActions() {
+    const selectedCount = checkboxes.filter((checkbox) => checkbox.checked).length;
+    copySelectedButton.disabled = selectedCount === 0;
+    downloadSelectedButton.disabled = selectedCount === 0;
+  }
+
+  function setSelectionMode(enabled) {
+    selectionToggle.setAttribute("aria-pressed", String(enabled));
+    selectionToggle.textContent = enabled ? "Cancel" : "Select";
+    copyAllButton.textContent = "Copy all references";
+    copySelectedButton.textContent = "Copy selected";
+    copyAllButton.hidden = enabled;
+    downloadAllButton.hidden = enabled;
+    copySelectedButton.hidden = !enabled;
+    downloadSelectedButton.hidden = !enabled;
+    checkboxes.forEach((checkbox) => {
+      checkbox.closest(".bibtex-select").hidden = !enabled;
+      if (!enabled) {
+        checkbox.checked = false;
+      }
+    });
+    updateSelectionActions();
+  }
+
+  selectionToggle.addEventListener("click", () => {
+    setSelectionMode(selectionToggle.getAttribute("aria-pressed") !== "true");
+  });
+  checkboxes.forEach((checkbox) => {
+    checkbox.addEventListener("change", updateSelectionActions);
+  });
+
+  async function copyEntries(entries, button) {
+    const text = entries.map((entry) => entry.textContent).join("\n\n");
+    try {
       await navigator.clipboard.writeText(text);
       button.textContent = "Copied";
+    } catch (error) {
+      button.textContent = "Copy failed";
+      console.error("Could not copy BibTeX to the clipboard.", error);
+    }
+  }
+
+  document.querySelectorAll(".copy-bibtex").forEach((button) => {
+    button.addEventListener("click", async () => {
+      await copyEntries([button.previousElementSibling], button);
     });
   });
 
-  document.querySelector("#copy-all-bibtex").addEventListener(
-    "click",
-    async (event) => {
-      const button = event.currentTarget;
-      const entries = [...document.querySelectorAll(".bibtex-entry")];
-      const text = entries.map((entry) => entry.textContent).join("\n\n");
-      await navigator.clipboard.writeText(text);
-      button.textContent = "Copied";
-    }
-  );
+  copyAllButton.addEventListener("click", () => {
+    copyEntries([...document.querySelectorAll(".bibtex-entry")], copyAllButton);
+  });
+  copySelectedButton.addEventListener("click", () => {
+    const selectedEntries = checkboxes
+      .filter((checkbox) => checkbox.checked)
+      .map((checkbox) => checkbox.closest(".bibtex-entry-row")
+        .querySelector(".bibtex-entry"));
+    copyEntries(selectedEntries, copySelectedButton);
+  });
 </script>
 
 {% else %}

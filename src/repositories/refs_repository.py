@@ -41,6 +41,13 @@ def get_reference(refs_id):
     return Reference(**row._mapping) if row else None
 
 
+def citekey_exists(citekey):
+    row = db.session.execute(
+        text("SELECT 1 FROM refs WHERE citekey = :citekey"), {"citekey": citekey}
+    ).fetchone()
+    return row is not None
+
+
 def create_reference(entry_type, values):
     columns = ["entry_type"] + list(values.keys())
     placeholders = ", ".join(f":{c}" for c in columns)

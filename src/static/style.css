@@ -215,6 +215,35 @@ button:hover, .button:hover { background: #eaeef2; }
 .confirm-box p { margin: 4px 0 0; }
 
 /* BibTeX */
+.bibtex-entry-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.bibtex-select {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 16px;
+  cursor: pointer;
+}
+.bibtex-select[hidden] { display: none; }
+.bibtex-entry-content {
+  flex: 1;
+  min-width: 0;
+}
+.bibtex-entry-content button {
+  margin-top: 8px;
+}
+.bibtex-download-actions {
+  gap: 8px;
+}
+.bibtex-download-actions [hidden] { display: none; }
+.bibtex-download-actions .button {
+  color: var(--text);
+}
+
 pre {
   margin: 0;
   padding: 16px;

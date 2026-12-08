@@ -69,6 +69,24 @@ References can be shown in BibTeX format
     Get Text  pre  *=  @book{RobotBib01,
     Get Text  pre  *=  publisher = {Bib Publisher},
 
+BibTeX references can be selected for actions
+    Add Reference  RobotSelect01  First Book  First Author  2001  First Publisher
+    Add Reference  RobotSelect02  Second Book  Second Author  2002  Second Publisher
+    Go To  ${HOME_URL}/bibtex
+    Get Element Count  .bibtex-select:visible  ==  0
+    Get Element Count  css=#copy-all-bibtex:visible  ==  1
+    Get Element Count  css=#download-all-bibtex:visible  ==  1
+    Click  css=#toggle-selection
+    Get Element Count  .bibtex-select:visible  ==  2
+    Get Element Count  css=#copy-all-bibtex:visible  ==  0
+    Click  input[name="reference_ids"] >> nth=0
+    Get Element Count  css=#selection-count  ==  0
+    Get Element Count  css=#copy-selected-bibtex:enabled  ==  1
+    Get Element Count  css=#download-selected-bibtex:enabled  ==  1
+    Click  css=#toggle-selection
+    Get Element Count  .bibtex-select:visible  ==  0
+    Get Element Count  css=#copy-all-bibtex:visible  ==  1
+
 Deleting a reference removes it from the list
     Add Reference  RobotTest02  Book  Author  2008  Publisher
     Click  li >> a >> text=Delete

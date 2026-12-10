@@ -14,7 +14,7 @@ CREATE TABLE refs (
   url TEXT,
   urldate TEXT,
   school TEXT,
-  ttype TEXT,
+  type TEXT,
   institution TEXT,
-  rnumber TEXT
+  number TEXT
 );

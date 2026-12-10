@@ -42,7 +42,7 @@ ENTRY_TYPES = {
             "label": "Thesis",
             "fields": COMMON + [
                 Field("school", "School / Institution"),
-                Field("ttype", "Type (e.g., PhD, Master's)", required=False),
+                Field("type", "Type (e.g., PhD, Master's)", required=False),
             ],
         },
     "misc": {
@@ -56,7 +56,7 @@ ENTRY_TYPES = {
         "label": "Technical Report",
         "fields": COMMON + [
             Field("institution", "Institution"),
-            Field("rnumber", "Report Number", required=False),
+            Field("number", "Report Number", required=False),
         ],
     }
 }

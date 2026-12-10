@@ -4,7 +4,8 @@ from config import db
 from entities.reference import Reference
 
 ALL_COLUMNS = ("id, citekey, entry_type, author, title, year, "
-               "publisher, journal, volume, pages, booktitle, editor")
+               "publisher, journal, volume, pages, booktitle, editor,"
+               "url, urldate, school, type, institution, number")
 
 REFERENCE_SORTS = {
     "added_asc": ("Time added (oldest first)", "id ASC"),

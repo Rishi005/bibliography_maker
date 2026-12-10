@@ -38,6 +38,27 @@ ENTRY_TYPES = {
             Field("publisher", "Publisher", required=False),
         ],
     },
+    "thesis": {
+            "label": "Thesis",
+            "fields": COMMON + [
+                Field("school", "School / Institution"),
+                Field("ttype", "Type (e.g., PhD, Master's)", required=False),
+            ],
+        },
+    "misc": {
+        "label": "Misc",
+        "fields": COMMON + [
+            Field("url", "URL"),
+            Field("urldate", "Access Date", required=False),
+        ],
+    },
+    "techreport": {
+        "label": "Technical Report",
+        "fields": COMMON + [
+            Field("institution", "Institution"),
+            Field("rnumber", "Report Number", required=False),
+        ],
+    }
 }
 
 SUMMARY_FIELDS = {"citekey", "author", "title", "year"}

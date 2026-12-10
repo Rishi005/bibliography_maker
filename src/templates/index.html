@@ -29,7 +29,6 @@
   </select>
 
   <button type="submit">Search</button>
-  <button type="submit">Sort</button>
 
   {% if search or selected_type %}
     <a href="/">Clear</a>
@@ -71,5 +70,17 @@
     <p>No references added yet.</p>
   {% endif %}
   </div>
+{% endif %}
+
+{% if total_pages > 1 %}
+<nav class="pagination" aria-label="Reference pages">
+  {% if current_page > 1 %}
+    <a href="{{ url_for('index', page=current_page - 1, search=search, entry_type=selected_type, sort_by=sort_by) }}">Previous</a>
+  {% endif %}
+  <span>Page {{ current_page }} of {{ total_pages }}</span>
+  {% if current_page < total_pages %}
+    <a href="{{ url_for('index', page=current_page + 1, search=search, entry_type=selected_type, sort_by=sort_by) }}">Next</a>
+  {% endif %}
+</nav>
 {% endif %}
 {% endblock %}

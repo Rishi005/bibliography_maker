@@ -11,6 +11,7 @@ from repositories.refs_repository import (
     delete_reference,
     get_reference,
     get_references,
+    get_references_page,
 )
 from repositories.refs_repository import (
     create_reference as save_reference,
@@ -20,6 +21,7 @@ from repositories.refs_repository import (
 )
 
 app.jinja_env.globals["detail_fields"] = detail_fields
+REFERENCES_PER_PAGE = 10
 
 
 def read_form(entry_type):
@@ -54,14 +56,34 @@ def index():
     if sort_by not in REFERENCE_SORTS:
         abort(400)
 
+    try:
+        page = int(request.args.get("page", "1"))
+    except ValueError:
+        abort(400)
+    if page < 1:
+        abort(400)
+
+    references, total_references = get_references_page(
+        page=page,
+        page_size=REFERENCES_PER_PAGE,
+        search=search_query,
+        entry_type=type_filter,
+        sort_by=sort_by,
+    )
+    total_pages = max(
+        1, (total_references + REFERENCES_PER_PAGE - 1) // REFERENCES_PER_PAGE
+    )
+    if page > total_pages:
+        abort(404)
+
     return render_template("index.html",
-        references=get_references(
-            search=search_query, entry_type=type_filter, sort_by=sort_by
-        ),
+        references=references,
         search=search_query or "".capitalize(),
         selected_type=type_filter or "",
         entry_types=ENTRY_TYPES,
         sort_by=sort_by,
+        current_page=page,
+        total_pages=total_pages,
         sort_options=[
             (value, label) for value, (label, _) in REFERENCE_SORTS.items()
         ])

@@ -5,6 +5,7 @@ from config import app, test_env
 from db_helper import reset_db
 from doi import DoiError, csl_to_values, fetch_csl, normalize_doi, unique_citekey
 from entry_types import ENTRY_TYPES, detail_fields, fields_for
+from fake_dois import fake_csl, is_fake
 from repositories.refs_repository import (
     REFERENCE_SORTS,
     citekey_exists,
@@ -100,11 +101,17 @@ def add_reference():
     return render_form(entry_type, "/create_reference", values)
 
 
+def lookup_csl(doi):
+    if test_env and is_fake(doi):
+        return fake_csl(doi)
+    return fetch_csl(doi)
+
+
 @app.route("/import_doi", methods=["POST"])
 def import_doi():
     doi_input = request.form.get("doi", "")
     try:
-        entry_type, fetched = csl_to_values(fetch_csl(normalize_doi(doi_input)))
+        entry_type, fetched = csl_to_values(lookup_csl(normalize_doi(doi_input)))
     except DoiError as e:
         return render_template("choose_type.html", entry_types=ENTRY_TYPES,
             doi=doi_input, doi_error=str(e)), 400

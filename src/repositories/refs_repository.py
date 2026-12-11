@@ -23,7 +23,7 @@ def _reference_filter(search=None, entry_type=None):
             " AND (author LIKE :search OR title LIKE :search "
             "OR citekey LIKE :search)"
         )
-        params["search"] = f"%{search}"
+        params["search"] = f"%{search}%"
     if entry_type:
         sql += " AND entry_type = :entry_type"
         params["entry_type"] = entry_type

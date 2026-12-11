@@ -202,3 +202,30 @@ def test_import_doi_not_found_shows_error(client):
 
 def test_choose_type_page_has_doi_form(client):
     assert b'action="/import_doi"' in client.get("/add_reference").data
+
+
+# --- fake DOIs used by the Robot tests (TEST_ENV=true) ---
+
+def test_fake_doi_is_served_without_network(client):
+    with patch("doi.requests.get") as get:
+        response = client.post("/import_doi", data={"doi": "10.5555/robot-article"})
+    get.assert_not_called()
+    assert response.status_code == 200
+    assert 'value="Tester2020"' in response.data.decode()
+
+
+def test_unknown_fake_doi_is_not_found_without_network(client):
+    with patch("doi.requests.get") as get:
+        response = client.post("/import_doi", data={"doi": "10.5555/nope"})
+    get.assert_not_called()
+    assert response.status_code == 400
+    assert b"DOI not found" in response.data
+
+
+def test_fake_dois_are_ignored_outside_test_env(client):
+    with patch("app.test_env", False), \
+         patch("doi.requests.get",
+               return_value=mock_response(json_data=BOOK_CSL)) as get:
+        response = client.post("/import_doi", data={"doi": "10.5555/robot-article"})
+    get.assert_called_once()
+    assert 'value="Knuth1968"' in response.data.decode()

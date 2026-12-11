@@ -30,7 +30,7 @@ class TestFieldsFor(unittest.TestCase):
 
     def test_unknown_type_raises_key_error(self):
         with self.assertRaises(KeyError):
-            fields_for("misc")
+            fields_for("unknown_type")
 
 
 class TestEntryTypeSchema(unittest.TestCase):

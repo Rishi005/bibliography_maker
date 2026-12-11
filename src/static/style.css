@@ -181,6 +181,14 @@ button:hover, .button:hover { background: #eaeef2; }
   color: var(--muted);
 }
 
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
 /* Type chooser */
 .type-options {
   display: grid;

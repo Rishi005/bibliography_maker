@@ -10,5 +10,11 @@ CREATE TABLE refs (
   volume TEXT,
   pages TEXT,
   booktitle TEXT,
-  editor TEXT
+  editor TEXT,
+  url TEXT,
+  urldate TEXT,
+  school TEXT,
+  type TEXT,
+  institution TEXT,
+  number TEXT
 );

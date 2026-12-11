@@ -9,7 +9,7 @@ References can be sorted oldest first
     Add Sorting References
     Go To  ${HOME_URL}
     Select Options By  select[name="sort_by"]  value  added_asc
-    Click  button >> text=Sort
+    Click  button >> text=Search
     Get Text  .references li:nth-child(1) .citekey  ==  SortGamma
     Get Text  .references li:nth-child(2) .citekey  ==  SortAlpha
     Get Text  .references li:nth-child(3) .citekey  ==  SortBeta
@@ -25,7 +25,7 @@ References can be sorted newest first
     Add Sorting References
     Go To  ${HOME_URL}
     Select Options By  select[name="sort_by"]  value  added_desc
-    Click  button >> text=Sort
+    Click  button >> text=Search
     Get Text  .references li:nth-child(1) .citekey  ==  SortBeta
     Get Text  .references li:nth-child(2) .citekey  ==  SortAlpha
     Get Text  .references li:nth-child(3) .citekey  ==  SortGamma
@@ -34,7 +34,7 @@ References can be sorted by author A to Z
     Add Sorting References
     Go To  ${HOME_URL}
     Select Options By  select[name="sort_by"]  value  author_asc
-    Click  button >> text=Sort
+    Click  button >> text=Search
     Get Text  .references li:nth-child(1) .citekey  ==  SortAlpha
     Get Text  .references li:nth-child(2) .citekey  ==  SortBeta
     Get Text  .references li:nth-child(3) .citekey  ==  SortGamma
@@ -43,7 +43,7 @@ References can be sorted by author Z to A
     Add Sorting References
     Go To  ${HOME_URL}
     Select Options By  select[name="sort_by"]  value  author_desc
-    Click  button >> text=Sort
+    Click  button >> text=Search
     Get Text  .references li:nth-child(1) .citekey  ==  SortGamma
     Get Text  .references li:nth-child(2) .citekey  ==  SortBeta
     Get Text  .references li:nth-child(3) .citekey  ==  SortAlpha
@@ -57,7 +57,7 @@ Sorting preserves the active search and entry type filters
     Fill Text  [name="search"]  Searchable
     Select Options By  select[name="entry_type"]  value  book
     Select Options By  select[name="sort_by"]  value  author_asc
-    Click  button >> text=Sort
+    Click  button >> text=Search
     Get Element Count  .references > li  ==  2
     Get Text  .references li:nth-child(1) .citekey  ==  SortFilterAlice
     Get Text  .references li:nth-child(2) .citekey  ==  SortFilterBob

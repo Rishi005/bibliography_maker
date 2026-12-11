@@ -1,3 +1,5 @@
+import pytest
+
 from repositories.refs_repository import get_reference, get_references
 
 BOOK = {
@@ -40,6 +42,29 @@ def test_index_search_and_type_filter(client):
     response = client.get("/?search=Martin&entry_type=book")
     assert b"Clean Code" in response.data
     assert b"A Study" not in response.data
+
+
+@pytest.mark.parametrize("term", [
+    "Robert",       # start of author
+    "ert Mar",      # middle of author
+    "Martin",       # end of author
+    "Clean",        # start of title
+    "lean Co",      # middle of title
+    "Martin20",     # start of citekey
+    "clean code",   # case-insensitive
+])
+def test_search_matches_anywhere_in_field(client, term):
+    add(client, BOOK)
+    add(client, ARTICLE)
+    response = client.get("/", query_string={"search": term})
+    assert b"Clean Code" in response.data
+    assert b"A Study" not in response.data
+
+
+def test_search_with_no_match_shows_nothing(client):
+    add(client, BOOK)
+    response = client.get("/?search=Nonexistent")
+    assert b"Clean Code" not in response.data
 
 
 def test_sort_by_author_is_case_insensitive(client):
